@@ -49,12 +49,12 @@ export default function App() {
       {/* Navbar */}
       <header className="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-24 lg:h-28">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
-              <a href="#" className="flex items-center space-x-3 group">
-                <img src="/logo.png" alt="Alcântara Logo" className="h-10 w-10 object-contain group-hover:scale-105 transition-transform duration-300" />
-                <span className="font-serif text-2xl font-bold text-brand-navy tracking-tight">
+              <a href="#" className="flex items-center space-x-3 md:space-x-4 group">
+                <img src="/logo.png" alt="Alcântara Logo" className="h-12 w-12 md:h-16 md:w-16 object-contain group-hover:scale-105 transition-transform duration-300" />
+                <span className="font-serif text-2xl md:text-3xl font-bold text-brand-navy tracking-tight">
                   Alcântara <span className="text-brand-gold font-normal italic">Advocacia</span>
                 </span>
               </a>
@@ -167,8 +167,9 @@ export default function App() {
         </section>
 
         {/* Áreas de Atuação */}
-        <section id="areas" className="py-20 md:py-32 bg-brand-light">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="areas" className="py-20 md:py-32 bg-brand-light relative overflow-hidden">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" style={{ zIndex: 1 }}>
             <motion.div 
               initial="hidden"
               whileInView="visible"
@@ -184,13 +185,27 @@ export default function App() {
               </p>
             </motion.div>
 
-            <motion.div 
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={staggerContainer}
-              className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto"
-            >
+            <div className="relative max-w-5xl mx-auto">
+              {/* Balança decorativa — mais acima e alinhada bem à direita do grid */}
+              <motion.img
+                src="/balanca_simples.png"
+                alt=""
+                aria-hidden="true"
+                initial={{ x: 400, opacity: 0 }}
+                animate={{ x: 0, opacity: 0.12 }}
+                transition={{ duration: 1.8, ease: "easeOut", delay: 0.2 }}
+                className="absolute -top-[10%] md:-top-[20%] lg:-top-[150px] -right-[30%] md:-right-[45%] lg:-right-[600px] w-[600px] md:w-[700px] lg:w-[800px] max-w-none pointer-events-none select-none"
+                style={{ zIndex: 0 }}
+              />
+
+              <motion.div 
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-100px" }}
+                variants={staggerContainer}
+                className="grid md:grid-cols-2 gap-8 relative"
+                style={{ zIndex: 1 }}
+              >
               {/* Card 1 */}
               <motion.div variants={fadeInUp} className="bg-white p-10 rounded-sm shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-300 group">
                 <div className="w-16 h-16 bg-brand-navy/5 text-brand-navy rounded-full flex items-center justify-center mb-8 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors duration-500">
@@ -235,6 +250,7 @@ export default function App() {
                 </a>
               </motion.div>
             </motion.div>
+            </div>
           </div>
         </section>
 
